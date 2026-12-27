@@ -3,15 +3,17 @@ Summary(pl.UTF-8):	Słownik malajalam dla aspella
 Name:		aspell-ml
 Version:	0.03
 %define	subv	1
-Release:	2
+Release:	3
 Epoch:		1
 License:	GPL v3+
 Group:		Applications/Text
-Source0:	http://ftp.gnu.org/gnu/aspell/dict/ml/aspell6-ml-%{version}-%{subv}.tar.bz2
+Source0:	https://ftp.gnu.org/gnu/aspell/dict/ml/aspell6-ml-%{version}-%{subv}.tar.bz2
 # Source0-md5:	5ac03b3b0d0618b0aa470c9f5ac46866
 URL:		http://aspell.sourceforge.net/
-BuildRequires:	aspell >= 3:0.60
-Requires:	aspell >= 3:0.60
+# first release with dictionary hashes independent of size_t
+BuildRequires:	aspell >= 3:0.60.8.3-2
+BuildRequires:	which
+Requires:	aspell >= 3:0.60.8.3-2
 BuildArch:	noarch
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
